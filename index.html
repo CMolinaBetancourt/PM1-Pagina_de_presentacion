@@ -1,11 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/reset.css">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <title>Página de presentación Catherine Molina</title>
 </head>
+
 <body>
-    <h1>Proyecto M1</h1>
+    <header>
+        <img src="./styles/build/Color logo - no background.png" alt="milogo" class="logo" />
+    </header>
+
+    <main>
+        <section>
+            <h1 class="titlesection">¿Quién soy?.</h1>
+            <br>
+            <p class="parrafo">Mi nombre es Catherine Molina. Soy una profesional dinámica e innovadora, con más de 14 años de experiencia en gestión de proyectos, marketing y atención al cliente.</p>
+            <br>    
+            <p class="parrafo"> A lo largo de mi carrera, he liderado múltiples proyectos, colaborado eficazmente con todos los niveles de una organización, y gestionado relaciones con diversos actores clave. Actualmente me estoy formando como desarrollador Full Stack, ampliando mis habilidades y conocimientos para continuar ofreciendo soluciones aún más integrales y orientadas a la innovación.</p>
+            <br>
+            <p class="parrafo">
+            Me motiva aprender constantemente y asumir nuevos retos. Mi objetivo es seguir contribuyendo al desarrollo de productos y servicios que generen impacto real para los usuarios y los negocios.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="titlesection">Mis Tecnologías Favoritas.</h2>
+            <br>
+            <p class="parrafo"> Estas son algunas de mis tecnología favoritas.</p>
+            <br>
+            <div id="cards-container">
+                <div class="card">
+                    <h4 class="titlecard">HTML</h4>
+                    <img src="./styles/build/html logo.jpg" alt="logohtml" class="logotarjetas" />
+                </div>
+
+                <div class="card">
+                    <h4 class="titlecard">CSS</h4>
+                    <img src="./styles/build/CSS Logo.png" alt="logocss" class="logotarjetas" />
+                </div>
+
+                <div class="card">
+                    <h4 class="titlecard">JavaScript</h4>
+                    <img src="./styles/build/Java Logo.png" alt="logoJavaScript" class="logotarjetas" />
+                </div>
+            </div>
+        </section>
+
+        <section >
+            <h3 class= "titlesection"> Actividades Favoritas.</h3>
+            <br>
+            <form>
+                <div>
+                    <input type="text"  placeholder="Nombre de la actividad"/>
+                </div>
+                <br>
+                <div>
+                    <input type="text" placeholder="Descripción de la actividad"/>
+                </div>
+                <br>
+                <div>
+                    <input type="text"  placeholder="Link de la Imagen"/>
+                </div>
+                <br>
+                <button>Agregar Actividad</button>
+
+            </form>
+            
+        </section>
+
+    </main>
+
 </body>
+
 </html>
