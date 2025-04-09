@@ -174,11 +174,11 @@ form div .card_activity {
 .card_activity p {
     font-family: "montserrat";
     color: black;
-    font-weight: 500;
-    font-size: 1.1em;
-    text-align: justify;
-    padding-right: 5px;
-    margin: 15px;
+    font-weight: 300;
+    font-size: 1em;
+    text-align: center;
+    padding-right: 1px;
+    margin: 10px;
     height: 100px; 
     overflow-y: auto; 
     padding: 10px; 
