@@ -7,36 +7,86 @@ class Activity {
     }
 }
 
-
 class Repository {
     constructor() {
         this.activities = [];
+        this.id = 1;
     }
 
     getAllActivities() {
         return this.activities;
     }
 
-    createActivity(id, title, description, imgUrl) {
-        const newActivity = new Activity(id, title, description, imgUrl);
-        this.activities.push(newActivity);
-    };
+    createActivity(title, description, imgUrl) {
+        const activityId = this.id;
+        const activity = new Activity(activityId, title, description, imgUrl);
+        this.activities.push(activity);
+        this.id++;
+    }
 }
 
-const activity1 = new Activity(1, "salir a caminar", "es divertido", "http:/imgUrl")
-console.log(activity1)
+const repository = new Repository();
 
-const activity2 = new Activity(2, "ir a cine", "es entretenido", "http:/imgUrl")
-console.log(activity2)
+function instanciarActivity(activity) {
+    const { id, title, description, imgUrl } = activity;
 
-const activity3 = new Activity(3, "ejericio", "es saludable", "http:/imgUrl")
-console.log(activity3)
+    const divcontaineractividades = document.createElement("div");
+    const h3title = document.createElement("h3");
+    const p = document.createElement("p");
+    const img = document.createElement("img");
 
+    h3title.innerHTML = title;
+    img.src = imgUrl;
+    img.alt = title;
+    p.textContent = description;
 
+    divcontaineractividades.classList.add("card_activity");
+    
+    divcontaineractividades.appendChild(h3title);
+    divcontaineractividades.appendChild(img);
+    divcontaineractividades.appendChild(p);
 
-// deleteActivity(id) {
-// this.activitiy = this.activity.filter(activity => activity.id !== id);
-// }
+    return divcontaineractividades;
+}
 
-// const activity2 = new Activity(1)
-// /console.log(activity)
+function convertirelementos() {
+    const contenedor = document.getElementById("contenedor_actividades");
+
+    contenedor.innerHTML = "";
+
+    const todasLasActividades = repository.getAllActivities();
+
+    const elementosHTML = todasLasActividades.map(instanciarActivity);
+
+    elementosHTML.forEach(elemento => {
+        contenedor.appendChild(elemento);
+    });
+}
+
+function handler(event) {
+    event.preventDefault();  // Evita la recarga del formulario
+
+    const inputTitle = document.getElementById("input_title");
+    const inputDescription = document.getElementById("input_description");
+    const inputImgUrl = document.getElementById("input_img_url");
+
+    const title = inputTitle.value;
+    const description = inputDescription.value;
+    const imgUrl = inputImgUrl.value;
+
+    if (!title || !description || !imgUrl) {
+        alert("Todos los campos son requeridos.");
+        return;
+    }
+
+    repository.createActivity(title, description, imgUrl);
+    convertirelementos();
+
+    inputTitle.value = "";
+    inputDescription.value = "";
+    inputImgUrl.value = "";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("agregar").addEventListener("click", handler);
+});
